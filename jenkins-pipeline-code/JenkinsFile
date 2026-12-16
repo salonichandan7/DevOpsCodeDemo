@@ -12,7 +12,7 @@ pipeline {
     stages{
         stage('Clone the repo'){
             steps{
-                git branch 'master' url='https://github.com/salonichandan7/DevOpsCodeDemo.git'
+                git url: 'https://github.com/salonichandan7/DevOpsCodeDemo.git', branch: 'master'
             }
         }
         stage('review code '){
