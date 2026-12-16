@@ -1,0 +1,38 @@
+// Declarative Pipeline Syntax
+
+pipeline {
+    agent {
+        //this is a mandatory section
+        // In this section we will write a name of VM where we have to run this pipeline
+        // agent = vm or node
+        // agent - is an env where we want to run an pipeline
+
+
+    }
+    tools{
+
+    }
+
+    stages{
+        // It is mandatory
+        // names of jobs
+
+        stage('Fetch Code'){
+            steps{
+
+            }
+        }
+
+        stage('Build Code'){
+            steps{
+
+            }
+        }
+        
+        stage('Deploy'){
+            steps{
+                
+            }
+        }
+    }
+}
