@@ -1,0 +1,29 @@
+// Write a pipeline script in Jenkins Format
+// This pipeline will build a Java application using Maven
+// compile code, review code, convert pmd report, run tests and build code
+
+pipeline {
+    agent any
+    // any = any available vm
+    tools{
+        maven 'mymaven'
+    }
+
+    stages{
+        stage('Clone the repo'){
+            steps{
+                git branch 'master' url='https://github.com/salonichandan7/DevOpsCodeDemo.git'
+            }
+        }
+        stage('review code '){
+            steps{
+                sh 'mvn pmd:pmd' // Run pmd code analysis, makes pmd report i.e. pmd.xml 
+            }
+        }
+        stage('build code '){
+            steps{
+                sh 'mvn package'
+            }
+        }
+    }
+}
