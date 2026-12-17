@@ -1,0 +1,33 @@
+pipeline{
+    agent any
+    tools{
+        maven: 'mymaven'
+    }
+    parameters{
+        choice(name: 'ENV', choices: ['Dev', 'Test', ''], description: 'Select the branch to build')
+    }
+    stages{
+        stage('build on dev env'){
+            when{
+                expresssion{ params.ENV == 'Dev' }
+            }
+            steps{
+                echo "Building on Dev environment"
+                git 'https://github.com/salonichandan7/DevOpsCodeDemo.git'
+                sh 'mvn pmd:pmd'
+                sh 'mvn package'
+            }
+        }
+          stage('build on Test env'){
+            when{
+                expresssion{ params.ENV == 'Test' }
+            }
+            steps{
+                echo "Building on Test environment"
+                git 'https://github.com/salonichandan7/DevOpsCodeDemo.git'
+                sh 'mvn test'
+                sh 'mvn package'
+            }
+        }
+    }
+}
